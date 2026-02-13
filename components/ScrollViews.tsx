@@ -22,30 +22,31 @@ interface ScrollViewDesProps{
 
 const HEADER_MAX_HEIGHT = 250;
 
+import { useWindowDimensions } from 'react-native';
+
 export const ScrollViewDes: React.FC<ScrollViewDesProps> = ({ 
   children, 
   scrollY, 
   headerMaxHeight = HEADER_MAX_HEIGHT 
 }) => {
+  const { height } = useWindowDimensions();
   return (
     <Animated.ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={[
-            styles.contentContainer,
-            { paddingTop: headerMaxHeight + 20} // compensa la altura inicial del header
-        ]}
-    
-        onScroll={Animated.event(
-            [{ nativeEvent: { contentOffset: { y: scrollY } } }],
-            { useNativeDriver: false }
-        )}
-        scrollEventThrottle={16}
-        
-      >
-        {children}
-      </Animated.ScrollView>
-    );
-  };
+      style={styles.scrollView}
+      contentContainerStyle={[
+        styles.contentContainer,
+        { minHeight: height }
+      ]}
+      onScroll={Animated.event(
+        [{ nativeEvent: { contentOffset: { y: scrollY } } }],
+        { useNativeDriver: false }
+      )}
+      scrollEventThrottle={16}
+    >
+      {children}
+    </Animated.ScrollView>
+  );
+};
 
 const styles = StyleSheet.create({
   container: {
